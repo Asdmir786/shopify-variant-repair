@@ -1,0 +1,60 @@
+<link rel="stylesheet" href="{{ 'product.css' | asset_url }}">
+<script defer src="{{ 'product.js' | asset_url }}"></script>
+{% assign current = product.selected_or_first_available_variant %}
+{% case product.handle %}
+{% when 'aurelle' %}
+{% assign material = 'ingredients-1.webp' %}{% assign setting = 'courtyard.webp' %}
+{% assign accord = 'Bergamot & orange blossom' %}{% assign moment = 'Afternoon in the courtyard' %}
+{% when 'rose-dusk' %}
+{% assign material = 'ingredients-2.webp' %}{% assign setting = 'market.webp' %}
+{% assign accord = 'Damask rose' %}{% assign moment = 'The last roses at the market' %}
+{% when 'nocturne' %}
+{% assign material = 'ingredients-3.webp' %}{% assign setting = 'evening.webp' %}
+{% assign accord = 'Cedar, cardamom & amber' %}{% assign moment = 'Tea on the terrace' %}
+{% when 'serein' %}
+{% assign material = 'ingredients-4.webp' %}{% assign setting = 'courtyard.webp' %}
+{% assign accord = 'Fig leaf, neroli & vetiver' %}{% assign moment = 'Under the courtyard trees' %}
+{% when 'iris-silk' %}
+{% assign material = 'ingredients-5.webp' %}{% assign setting = 'market.webp' %}
+{% assign accord = 'Violet leaf, iris & white musk' %}{% assign moment = 'Silk and flowers at dusk' %}
+{% when 'santal-rouge' %}
+{% assign material = 'ingredients-6.webp' %}{% assign setting = 'evening.webp' %}
+{% assign accord = 'Sour cherry, saffron & sandalwood' %}{% assign moment = 'The evening light' %}
+{% endcase %}
+<section class="product">
+<div class="detail-photo" data-gallery role="region" aria-label="{{product.title | escape}} photographs">
+<img class="exposure selected" src="{{product.featured_image | image_url:width:1300}}" alt="{{ product.title | escape }} eau de parfum" width="860" height="1040" fetchpriority="high">
+{% if material %}
+<img class="exposure" src="{{ material | asset_url }}" alt="{{ accord | escape }}" aria-hidden="true" width="641" height="809">
+<img class="exposure panorama" src="{{ setting | asset_url }}" alt="{{ moment | escape }}" aria-hidden="true" width="1600" height="800">
+<div class="perfume-views" hidden>
+<span class="photo-caption" aria-live="polite"></span>
+<div class="view-switch" role="group" aria-label="Choose photograph">
+<button type="button" aria-pressed="true">Bottle</button>
+<button type="button" aria-pressed="false">Ingredients</button>
+<button type="button" aria-pressed="false">Lahore</button>
+</div></div>
+{% endif %}
+</div>
+<div class="detail">
+<a class="crumb" href="{{routes.all_products_collection_url}}">Fragrances</a> / {{product.type | escape}}
+<h1>{{product.title | escape}}</h1>
+<span class="tag">Eau de parfum</span>
+<p>{{product.description | strip_html | escape}}</p>
+<form method="post" action="{{routes.cart_add_url}}">
+<fieldset>
+<legend>Choose a size</legend>
+{% for v in product.variants %}
+<label><input type="radio" name="id" data-price="{{v.price | money | escape}}" value="{{v.id}}" {% if v.id == current.id %}checked{% endif %}{% unless v.available %} disabled{% endunless %}><span>{{v.title | escape}}</span></label>
+{% endfor %}
+</fieldset>
+<button class="act" type="submit" {% unless current.available %}disabled{% endunless %}>Add to bag <span id="price">{{current.price | money}}</span></button>
+</form>
+{% if preview %}<button data-open="compare" class="hint">Compare checkout versions {% render 'icon',name:'plus' %}</button>{% endif %}
+<details><summary>Fragrance notes</summary><p>{% case product.handle %}{% when 'aurelle' %}Bergamot opens into orange blossom and saffron, settling into sandalwood and skin musk.{% when 'rose-dusk' %}Pink pepper and blackcurrant, Damask rose and soft musk.{% when 'nocturne' %}Green cardamom, black tea, cedar and amber resin.{% when 'serein' %}Green fig leaf and delicate neroli over earthy vetiver.{% when 'iris-silk' %}Fresh violet leaf, powdery iris and clean white musk.{% when 'santal-rouge' %}Tart cherry and dry saffron over creamy red sandalwood.{% endcase %}</p></details>
+<details><summary>Wearing and care</summary><p>Spray lightly on the wrists or neck. Keep the bottle upright in a cool place away from direct sunlight.</p></details>
+<details><summary>Delivery</summary><p>Ground delivery within Pakistan. Enter your destination at checkout for the available rates.</p></details>
+</div></section>
+{% assign products = settings.collection.products | default: collections.all.products %}
+{% render 'collection',products:products %}
+{% schema %}{"name":"Perfume","settings":[]}{% endschema %}

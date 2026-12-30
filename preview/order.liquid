@@ -1,0 +1,3 @@
+<section class="wrap"><span class="tag">Order {{preview.receipt.number}}</span><h1>Order saved</h1>
+<div class="split"><div><h3>{{preview.receipt.city}}, Pakistan</h3><p>The selected bottle size and delivery rate are saved in your order history. No payment or shipment was made.</p><a href="/orders" class="act">Order history {% render 'icon',name:'arrow' %}</a></div>
+<aside>{% render 'summary',bag:preview.receipt.cart,fee:preview.receipt.delivery %}</aside></div></section>

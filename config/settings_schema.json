@@ -1,0 +1,20 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Mehrveil",
+    "theme_author": "Second Render",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://secondrender.vercel.app/",
+    "theme_support_url": "https://secondrender.vercel.app/"
+  },
+  {
+    "name": "Fragrance collection",
+    "settings": [
+      {
+        "type": "collection",
+        "id": "collection",
+        "label": "The six fragrances"
+      }
+    ]
+  }
+]

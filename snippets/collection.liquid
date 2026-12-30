@@ -1,0 +1,14 @@
+<section class="collection" id="collection">
+<div class="collection-title">
+{% if heading %}<h1>The collection</h1>{% else %}<h2>The collection</h2>{% endif %}
+<button class="minor" data-open="finder">Find your scent {% render 'icon',name:'arrow' %}</button>
+</div>
+<div class="trio">
+{% for item in products limit:6 %}
+<a href="{{ item.url }}" class="tile">
+<div class="portrait"><img width="700" height="860" loading="lazy" src="{{ item.featured_image | image_url:width:980 }}" alt="{{item.title | escape}} eau de parfum"><span class="open-item">{% render 'icon',name:'arrow' %}</span></div>
+<h3>{{item.title | escape}}</h3>
+<div class="meta"><span>{{item.type | escape}}</span><span>From {{item.price | money}}</span></div>
+</a>
+{% endfor %}
+</div></section>

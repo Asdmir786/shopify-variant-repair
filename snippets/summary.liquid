@@ -1,0 +1,3 @@
+{% for item in bag.items %}<div class="pair"><div>{{item.product.title}}<small>{{item.variant.title}} × {{item.quantity}}</small></div>{{item.final_line_price | money}}</div>{% endfor %}
+<div class="pair"><span>Delivery</span>{% if fee == nil %}Unavailable{% elsif fee == 0 %}Included{% else %}{{fee | money}}{% endif %}</div>
+{% unless fee == nil %}<div class="pair"><strong>Total</strong>{{bag.total_price | plus:fee | money}}</div>{% endunless %}

@@ -1,0 +1,26 @@
+<section class="wrap"><h1>Checkout</h1><div class="split">
+<div><h3>Delivery</h3><p>Use a prepared address. No payment will be taken and no parcel will be sent.</p>
+<form method="post" action="/checkout" id="delivery">
+<label for="city">Destination</label>
+<select name="city" id="city">{% for city in preview.places %}<option {% if city == preview.destination %} selected{% endif %}>{{city}}</option>{% endfor %}</select>
+<button type="submit" class="change">Update delivery</button></form>
+<p>Noor Ali · 14 Garden Road, {{preview.destination}}, Pakistan</p>
+{% if preview.fee == nil %}
+<div class="alert"><strong>Delivery unavailable for {{preview.destination}}</strong>
+<p>The original shipping profile only covers Lahore. Switch to After to enable this destination.</p></div>
+{% else %}
+<p>Standard ground delivery · 3–5 working days</p>
+{% endif %}
+{% if cart.mismatch %}<div class="alert"><strong>Selected size does not match</strong>{% for item in cart.items %}{% if item.chosen.id != item.variant.id %}<p>{{item.product.title}} changed from {{item.chosen.title}} to {{item.variant.title}}.</p>{% endif %}{% endfor %}</div>{% endif %}
+{% if preview.edition == 'before' %}<form method="post" action="/edition"><input type="hidden" name="return_to" value="/checkout"><button class="act" name="edition" value="after">Switch to After {% render 'icon',name:'arrow' %}</button></form>{% endif %}
+<h3>Payment</h3><p>No card required. No charge or shipment will be made.</p>
+</div>
+<aside>
+{% render 'summary',bag:cart,fee:preview.fee %}
+{% if preview.edition == 'after' %}
+<input form="delivery" type="hidden" name="total" value="{{cart.total_price | plus:preview.fee}}">
+<input form="delivery" type="hidden" name="quoted_city" value="{{preview.destination}}">
+<button form="delivery" name="purchase" id="buy" type="submit" class="act">Save order {% render 'icon',name:'arrow' %}</button>
+{% endif %}
+<a href="/cart" class="minor">Return to bag</a>
+</aside></div></section>

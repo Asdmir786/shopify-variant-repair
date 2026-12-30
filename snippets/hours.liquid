@@ -1,0 +1,71 @@
+<section class="hours" id="lahore" aria-labelledby="city-title">
+  <div class="prologue">
+    <img src="{{'seal.svg' | asset_url}}" width="58" height="58" alt="">
+    <h2 id="city-title">A day in Lahore</h2>
+    <p>We followed three scents through our city. The first caught us in a courtyard, just as the sun crossed the tiles.</p>
+    <a class="minor" href="#collection">Skip to the collection {% render 'icon',name:'arrow' %}</a>
+  </div>
+  <div class="passage">
+    <div class="cinema">
+      <div class="light-meter" aria-hidden="true">
+        <span>Lahore</span>
+        <span class="time-of-day">15:30</span>
+        <svg class="clock" viewBox="0 0 112 112" fill="none" stroke="currentColor">
+          <circle cx="56" cy="56" r="53" opacity=".48"/>
+          {% for i in (1..60) %}
+            {% assign major = i | modulo: 5 %}
+            <path d="M56 7v{% if major == 0 %}7{% else %}2{% endif %}" stroke-width="{% if major == 0 %}1.4{% else %}.8{% endif %}" transform="rotate({{i | times:6}} 56 56)"/>
+          {% endfor %}
+          <path d="M56 56V27" class="hour-hand" stroke-width="2"/>
+          <path d="M56 61V14" class="minute-hand"/>
+          <circle cx="56" cy="56" r="2.3" fill="currentColor"/>
+        </svg>
+      </div>
+      {% for item in products limit:3 %}
+        {% case forloop.index %}
+          {% when 1 %}
+            {% assign file = "courtyard.webp" %}
+            {% assign time = "15:30" %}
+            {% assign title = "The courtyard" %}
+            {% assign alt = "Afternoon sun in a Lahore courtyard" %}
+            {% assign memory = "A bitter orange split open with a thumbnail. The oil stayed on our fingers, bright against the heat of the stone." %}
+            {% assign note = "Bergamot and orange blossom" %}
+          {% when 2 %}
+            {% assign file = "market.webp" %}
+            {% assign time = "18:30" %}
+            {% assign title = "The last roses" %}
+            {% assign alt = "A rose stall at dusk" %}
+            {% assign memory = "At the flower market, a vendor tipped a basket of petals onto a cloth. For a moment, even the air tasted of rose." %}
+            {% assign note = "Damask rose and pink pepper" %}
+          {% when 3 %}
+            {% assign file = "evening.webp" %}
+            {% assign time = "21:30" %}
+            {% assign title = "Tea for two" %}
+            {% assign alt = "A pot of tea by the window at night" %}
+            {% assign memory = "The last cup went cold while we talked. A cardamom pod sat in the saucer. Through the window came a thin thread of smoke." %}
+            {% assign note = "Black tea and cedar" %}
+        {% endcase %}
+        <article class="moment" aria-labelledby="memory-{{forloop.index}}">
+          <div class="exposure">
+            <img src="{{file | asset_url}}" alt="{{alt}}" loading="lazy" width="1580" height="900">
+          </div>
+          <div class="caption">
+            <time datetime="{{time}}">{{time}} &nbsp; / &nbsp; Lahore</time>
+            <h3 id="memory-{{forloop.index}}">{{ title }}</h3>
+            <p>{{memory}}</p>
+            <a class="blend" href="{{item.url}}">
+              <span><b>{{item.title | escape}}</b><small>{{note}}</small></span>
+              {% render 'icon',name:'arrow' %}
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+      <div class="timeline" role="group" aria-label="Jump to a chapter">
+        <button aria-label="Afternoon, the courtyard" aria-pressed="true"><time>15:30</time><span>Afternoon</span></button>
+        <button aria-label="Dusk, the last roses" aria-pressed="false"><time>18:30</time><span>Dusk</span></button>
+        <button aria-label="Night, tea for two" aria-pressed="false"><time>21:30</time><span>Night</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ 'lahore.js' | asset_url }}" defer></script>

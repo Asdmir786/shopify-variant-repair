@@ -1,0 +1,45 @@
+{% assign products = settings.collection.products | default: collections.all.products %}
+<section class="hero" aria-label="Signature fragrances" aria-roledescription="carousel">
+<div class="photographs">
+{% for item in products limit:3 %}
+{% assign plate = 'hero-' | append: forloop.index | append: '.webp' %}
+{% if forloop.first %}{% assign plate = 'hero.webp' %}{% endif %}
+<img class="plate{% if forloop.first %} current{% endif %}" width="1860" height="846" fetchpriority="{% if forloop.first %}high{% else %}low{% endif %}" src="{{plate | asset_url}}" alt="{{item.title | escape}} in glass">
+{% endfor %}
+<div class="reel" aria-hidden="true">
+<img id="scene-1" class="still live" src="{{'courtyard.webp' | asset_url}}" alt="" fetchpriority="high">
+<img id="scene-2" class="still" src="{{'market.webp' | asset_url}}" alt="" fetchpriority="low">
+<img id="scene-3" class="still" src="{{'evening.webp' | asset_url}}" alt="" fetchpriority="low">
+</div>
+</div>
+<div class="hero-inner" aria-live="polite">
+{% for item in products limit:3 %}
+<div class="hero-copy" {% unless forloop.first %}hidden{% endunless %}>
+<div class="perfume-line"><span class="flourish"></span><span>Lahore</span><time>{% cycle '15:30','18:30','21:30' %}</time></div>
+{% if forloop.first %}<h1>{{item.title | escape}}</h1>{% else %}<h2>{{item.title | escape}}</h2>{% endif %}
+<p class="verse">{% case forloop.index %}{% when 1 %}The sun crosses the courtyard.<br>Orange blossom drifts through the arches.{% when 2 %}The last stall is closing.<br>A silk scarf carries the scent of roses.{% else %}The city settles into blue.<br>Cardamom rises from a cup of tea.{% endcase %}</p>
+<a class="act ivory" href="{{item.url}}">Discover {{item.title | escape}} {% render 'icon', name:'arrow' %}</a>
+</div>
+{% endfor %}
+</div>
+<div class="rail">
+<div class="controls">
+<button aria-label="Previous fragrance" class="prev">{% render 'icon',name:'arrow' %}</button>
+<button aria-label="Next fragrance" class="next">{% render 'icon',name:'arrow' %}</button>
+<button aria-label="Pause fragrance film" class="film-toggle" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor"><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M6 3L21 12L6 21z"/></svg></button>
+<span class="index">01</span><span class="ruler"></span><span>0{{products.size | at_most: 3}}</span>
+</div>
+<a href="#lahore" class="scroll">A day in Lahore <i></i></a>
+</div>
+</section>
+{% render 'hours', products:products %}
+{% render 'collection',products:products %}
+<section class="maison" id="maison">
+<div class="air"><img loading="lazy" width="1500" height="990" src="{{'editorial.webp' | asset_url}}" alt="The light and textures of Mehrveil"></div>
+<div class="story"><span class="tag">The house of Mehrveil</span>
+<h2>On your skin</h2>
+<p>In the atelier we keep a strip of paper for every blend. At home, we test it on a wrist. Warmth changes the balance. A rose recedes. A trace of cedar stays until morning.</p>
+<p>Which note would you like to keep?</p>
+<button class="act ivory" data-open="finder">Find your scent {% render 'icon', name:'arrow' %}</button></div>
+</section>
+{% schema %}{"name":"Signature fragrances","settings":[]}{% endschema %}

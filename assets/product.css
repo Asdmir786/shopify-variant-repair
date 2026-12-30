@@ -1,0 +1,148 @@
+.product .detail-photo {
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+.detail-photo .exposure {
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  object-position: center;
+  user-select: none;
+}
+.detail-photo .panorama {
+  object-position: 66% center;
+}
+.detail-photo .selected {
+  opacity: 1;
+  z-index: 1;
+}
+.perfume-views {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  color: #fffdf6;
+  text-align: center;
+  padding: clamp(48px, 6vw, 118px) 10px clamp(16px, 3vw, 46px);
+  background: linear-gradient(
+    transparent,
+    rgba(25, 9, 2, 0.45) 68%,
+    rgba(25, 9, 2, 0.62)
+  );
+}
+.photo-caption {
+  display: block;
+  margin-bottom: 18px;
+  font: italic clamp(24px, 2.4vw, 46px)/1.1 var(--serif);
+  letter-spacing: -0.025em;
+  text-shadow: 0 2px 12px #3010006b;
+}
+.photo-caption:empty {
+  display: none;
+}
+.view-switch {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid #fff9ec61;
+  border-radius: 40px;
+  background: #170c074a;
+  backdrop-filter: blur(14px);
+}
+.view-switch button {
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 40px;
+  padding: 0 clamp(13px, 1.65vw, 26px);
+  border-radius: 40px;
+  color: inherit;
+}
+.view-switch button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.view-switch button:focus-visible {
+  outline-color: var(--gold);
+}
+.detail fieldset span {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view-switch button,
+  .detail fieldset span {
+    transition:
+      color 0.36s,
+      background 0.36s,
+      border-color 0.36s;
+  }
+  .detail fieldset label:hover span {
+    border-color: var(--ink);
+  }
+  .product .detail > * {
+    animation: mv-rise 0.75s var(--ease) backwards;
+  }
+  .product .detail h1 {
+    animation-delay: 0.07s;
+  }
+  .product .detail .tag,
+  .product .detail p {
+    animation-delay: 0.12s;
+  }
+  .product .detail form {
+    animation-delay: 0.18s;
+  }
+  .product .detail details,
+  .product .detail .hint {
+    animation-delay: 0.24s;
+  }
+  .product details[open] p {
+    animation: mv-rise 0.45s var(--ease);
+  }
+  @keyframes mv-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  .detail-photo .exposure {
+    transition:
+      opacity 0.9s var(--ease),
+      transform 1.4s var(--ease);
+    transform: scale(1.09);
+  }
+  .detail-photo .selected {
+    transform: scale(1);
+  }
+}
+@media (max-width: 600px) {
+  .product .detail-photo {
+    aspect-ratio: 1 / 1.12;
+  }
+  .product .detail-photo .exposure:first-child {
+    object-position: 50% 68%;
+  }
+  .view-switch button {
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .photo-caption {
+    margin-bottom: 12px;
+  }
+}
+@media (min-width: 741px) and (min-height: 600px) {
+  .product .detail-photo {
+    position: sticky;
+    top: var(--header);
+    align-self: start;
+    height: min(71vw, calc(100svh - var(--header)));
+  }
+}
+@media (min-width: 741px) and (min-aspect-ratio: 19/10) {
+  .detail-photo .exposure:first-child {
+    object-fit: contain;
+    background: #26150f;
+  }
+}
+.detail-photo .panorama[src*="evening"] {
+  object-position: 83% center;
+}
+

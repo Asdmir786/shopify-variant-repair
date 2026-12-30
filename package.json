@@ -1,0 +1,24 @@
+{
+  "name": "mehrveil",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun preview/server.ts",
+    "test": "bun test preview/store.test.ts",
+    "qa": "node preview/qa.mjs",
+    "check": "tsc --noEmit",
+    "package": "bun preview/package.ts"
+  },
+  "dependencies": {
+    "liquidjs": "^10.31.2"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.1",
+    "@fontsource/cormorant-garamond": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/bun": "^1.5.0",
+    "fflate": "^0.8.4",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}

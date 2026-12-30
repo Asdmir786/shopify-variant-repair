@@ -1,0 +1,9 @@
+node_modules/
+.review/
+.env*
+dist/
+*.sqlite*
+.vercel/
+packages/
+*.tgz
+*.log

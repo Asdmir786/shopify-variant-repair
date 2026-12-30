@@ -1,0 +1,13 @@
+<dialog id="finder" aria-label="Scent finder">
+{% render 'close' %}
+<div class="tag">Scent finder &nbsp; · &nbsp; <span id="step-count"></span></div>
+<div id="questions"></div>
+{% assign picks = c.products | default: products %}
+{% for item in picks limit:6 %}
+<div class="match" hidden>
+<img src="{{ item.featured_image | image_url: width: 700 }}" alt="{{item.title | escape}}" loading="lazy" width="400" height="460">
+<h2>{{item.title | escape}}</h2><p>{{item.description | strip_html | escape}}</p>
+<a class="act" href="{{item.url}}">Explore fragrance {% render 'icon', name:'arrow' %}</a></div>
+{% endfor %}
+<button id="back" hidden>Previous</button>
+</dialog>

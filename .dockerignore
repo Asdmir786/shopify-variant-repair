@@ -1,0 +1,11 @@
+.git
+.env*
+.vercel
+.review
+**/node_modules
+**/.runtime
+var
+dist
+test-results
+*.tgz
+*.log

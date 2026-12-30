@@ -1,0 +1,7 @@
+<form method="post" action="/edition" class="edition" aria-label="Checkout version">
+<input type="hidden" name="return_to" value="{{preview.path | escape}}">
+{% for mode in (1..2) %}
+{% if mode == 1 %}{% assign key = 'before' %}{% else %}{% assign key = 'after' %}{% endif %}
+<button name="edition" value="{{key}}" aria-pressed="{% if preview.edition == key %}true{% else %}false{% endif %}">{{key | capitalize}}</button>
+{% endfor %}
+</form>

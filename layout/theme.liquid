@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title | capitalize | escape }} — Mehrveil Parfums</title>
+{% if preview %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="#302018">
+<link rel="icon" href="{{ 'seal.svg' | asset_url }}">
+<link rel="preload" as="font" href="{{ 'type.woff2' | asset_url }}" type="font/woff2" crossorigin>
+{% if request.page_type == 'index' %}<link rel="preload" as="image" href="{{ 'hero.webp' | asset_url }}">{% endif %}
+<style>@view-transition {navigation:auto}</style>
+{% if request.page_type == 'index' %}
+<link rel="stylesheet" href="{{ 'lahore.css' | asset_url }}">
+<script>
+  const visit=performance.getEntriesByType('navigation')[0]
+  if (!location.hash && visit?.type !== 'back_forward' &&
+      (visit?.type==='reload'||!document.referrer.startsWith(location.origin+'/')) &&
+      matchMedia('(prefers-reduced-motion: no-preference)').matches)
+    document.documentElement.classList.add('overture')
+</script>
+{% endif %}
+<link rel="stylesheet" href="{{ 'veil.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 'atelier.css' | asset_url }}">
+<script src="{{ 'veil.js' | asset_url }}" defer></script>
+<script src="{{ 'atelier.js' | asset_url }}" defer></script>
+{{ content_for_header }}
+</head>
+<body class="page-{{ request.page_type }}" id="top">
+{% if request.page_type == 'index' %}
+<div class="shutters" aria-hidden="true"><div><img src="{{ 'seal.svg' | asset_url }}" width="68" height="68" alt=""><span>MEHRVEIL</span></div></div>
+{% endif %}
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<div class="left">
+<button class="menu" aria-label="Open navigation" data-open="navigation" aria-haspopup="dialog" aria-controls="navigation"><span class="lines"></span><span class="menu-label">Fragrances</span></button>
+<nav class="wide"><button data-open="finder">Scent finder</button><a href="{{ routes.root_url }}#maison">Our house</a></nav>
+</div>
+<a class="logo" href="{{ routes.root_url }}">MEHRVEIL</a>
+<div class="right">
+{% if preview %}{% render 'edition', preview:preview %}<a class="wide" href="/orders" aria-label="Order history" title="Order history">{% render 'icon',name:'receipt' %}</a>{% endif %}
+<a class="bag" aria-label="Shopping bag, {{ cart.item_count }} items" href="{{ routes.cart_url }}">{% render 'icon',name:'bag' %}<span>{{cart.item_count}}</span></a>
+</div>
+</header>
+<main id="content">{{ content_for_layout }}</main>
+<footer>
+<div class="footlinks">
+<a href="{{routes.root_url}}" aria-label="Mehrveil home"><img src="{{'seal.svg' | asset_url}}" width="70" height="70" alt=""></a>
+<nav><a href="{{routes.all_products_collection_url}}">All fragrances</a><button data-open="finder">Scent finder</button><a href="{{routes.root_url}}#maison">Our house</a></nav>
+<nav><a href="{{routes.cart_url}}">Shopping bag</a>{% if preview %}<a href="/orders">Order history</a><button data-open="compare">Checkout repair</button>{% endif %}</nav>
+<a class="up" href="#top" aria-label="Back to top">{% render 'icon', name:'arrow' %}</a>
+</div>
+<div class="sign" aria-hidden="true">MEHRVEIL</div>
+<div class="fine"><span>© {{ 'now' | date: '%Y' }} Mehrveil Parfums</span><span>LAHORE &nbsp; / &nbsp; PAKISTAN</span></div>
+</footer>
+<dialog id="navigation" aria-label="Navigation">
+{% render 'close' %}
+{% assign menu_products = settings.collection.products | default: collections.all.products %}
+<div class="menu-show" aria-hidden="true">
+{% for scent in menu_products limit:6 %}
+{% assign photo = "ingredients-" | append:forloop.index | append:".webp" %}
+<img loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" fetchpriority="low" class="menu-scent{% if forloop.first %} highlighted{% endif %}" alt="" width="650" height="850" src="{{photo | asset_url}}">
+{% endfor %}
+<span>MEHRVEIL</span>
+</div>
+<div class="menu-details">
+<span class="tag">The perfumes</span>
+<nav class="menu-index" aria-label="Perfumes">
+{% for scent in menu_products limit:6 %}
+<a href="{{scent.url}}" style="--order:{{forloop.index}}"><span>{{scent.title | escape}}</span><small>{{scent.type | escape}}</small>{% render 'icon',name:'arrow' %}</a>
+{% endfor %}
+</nav>
+<nav class="menu-quick"><a href="{{ routes.all_products_collection_url }}">All fragrances</a><button data-open="finder">Scent finder</button><a href="{{routes.root_url}}#lahore">A day in Lahore</a><a href="{{routes.root_url}}#maison">Our house</a></nav>
+<nav class="menu-quick"><a href="{{routes.cart_url}}">Shopping bag</a>{% if preview %}<a href="/orders">Order history</a><button data-open="compare">Checkout repair</button>{% endif %}</nav>
+{% if preview %}{% render 'edition', preview:preview %}{% endif %}</div>
+</dialog>
+{% render 'finder', c:settings.collection, products:collections.all.products %}
+{% if preview %}
+<dialog id="compare" aria-labelledby="compare-title">
+{% render 'close' %}
+<span class="tag">Storefront comparison</span><h2 id="compare-title">The checkout repair</h2>
+<p>Try Aurelle in 100 ml with delivery to Karachi. Both versions use the same bag.</p>
+<p><strong>Before</strong><br>The bag looks up the first size in the catalogue. The original shipping profile only covers Lahore.</p>
+<p><strong>After</strong><br>The bag uses the selected variant ID. A second delivery zone covers Karachi, Multan, Peshawar and Islamabad.</p>
+{% render 'edition', preview:preview %}
+<a class="act" href="/products/aurelle?variant=103">Try the 100 ml bottle {% render 'icon',name:'arrow' %}</a>
+<small>Orders are saved without payment or shipping.</small>
+</dialog>
+{% endif %}
+</body>
+</html>
