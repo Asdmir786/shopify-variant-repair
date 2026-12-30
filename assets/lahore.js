@@ -21,7 +21,7 @@
   const readout = meter.querySelector(".time-of-day");
   const intro = document.querySelector(".prologue");
   const motion = matchMedia(
-    "(prefers-reduced-motion: no-preference) and (min-height: 570px)",
+    "(prefers-reduced-motion: no-preference)",
   );
   const max = (t) => Math.max(0, Math.min(1, t));
   const softness = (t) => t * t * (3 - 2 * t);

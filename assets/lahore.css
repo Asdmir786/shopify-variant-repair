@@ -248,7 +248,7 @@
   background: #fff5e1;
   color: var(--ink);
 }
-/* Only use the pinned layout once script, space and motion preferences permit. */
+/* Only use the pinned layout once script and motion preferences permit. */
 .passage.run {
   height: calc(var(--stage-height) + 215svh);
   --stage-height: calc(100svh - var(--header));
@@ -529,6 +529,83 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .shutters {
+    display: none;
+  }
+}
+
+/* Keep the three stops and clock in view on shallow screens. */
+@media (max-height: 610px) {
+  .run .moment {
+    align-items: center;
+  }
+  .run .caption {
+    max-width: 76%;
+    padding: 0 0 48px var(--bleed);
+    transform: none;
+  }
+  .run .caption h3 {
+    font-size: clamp(30px, min(8vw, 11svh), 68px);
+  }
+  .run .caption p {
+    margin: 2svh 0;
+    font-size: clamp(14px, 3svh, 16px);
+    line-height: 1.3;
+  }
+  .run .blend b {
+    font-size: clamp(22px, 6svh, 30px);
+  }
+  .run .blend svg {
+    width: 38px;
+    height: 38px;
+    padding: 9px;
+  }
+  .run .light-meter {
+    top: 4%;
+    column-gap: 8px;
+  }
+  .run .clock {
+    width: clamp(38px, 10svh, 56px);
+  }
+  .run .time-of-day {
+    font-size: 22px;
+  }
+  .run .timeline {
+    bottom: 0;
+  }
+  .timeline button {
+    padding: 6px 0;
+    gap: 2px;
+    min-height: 44px;
+  }
+  .timeline button span {
+    font-size: 18px;
+  }
+}
+@media (max-height: 610px) and (max-width: 459px) {
+  .run .caption {
+    max-width: 100%;
+    padding: 48px var(--bleed) 54px;
+  }
+  .run .light-meter {
+    top: 2%;
+  }
+}
+
+@media (max-height: 370px) {
+  .run .caption {
+    padding-bottom: 62px;
+  }
+  .run .caption h3 {
+    font-size: 28px;
+  }
+  .run .caption p {
+    margin: 4px 0;
+  }
+  .run .blend small {
+    display: none;
+  }
+  .run .clock,
+  .run .light-meter span:first-child {
     display: none;
   }
 }
